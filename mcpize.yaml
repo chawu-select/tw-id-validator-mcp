@@ -1,0 +1,12 @@
+version: 1
+name: tw-id-validator
+description: Validate Taiwan tax IDs, national IDs, and e-invoice mobile carrier barcodes (checksum/format only, batch up to 100).
+runtime: python
+entry: src/tw_id_tool/server.py
+build:
+  install: pip install .
+startCommand:
+  type: http
+  command: python -m tw_id_tool.server
+configSchema:
+  source: code
